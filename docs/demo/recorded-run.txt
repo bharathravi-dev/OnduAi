@@ -1,0 +1,60 @@
+Recorded on 2026-12-29 with 'make demo'. Fictional companies, canned answers. Not a live run.
+
+  The run started
+  AG-001 started
+  AG-001 finished
+  AG-002 started
+  AG-002 finished
+  AG-004 started
+  AG-004 finished
+  AG-006 started
+  AG-005 started
+  AG-005 started
+  AG-005 started
+  AG-005 started
+  AG-006 started
+  AG-006 started
+  AG-006 started
+  AG-005 finished
+  AG-005 finished
+  AG-005 finished
+  AG-005 finished
+  AG-006 finished
+  AG-006 finished
+  AG-011 started
+  AG-011 started
+  AG-006 finished
+  AG-011 started
+  AG-006 finished
+  AG-011 finished
+  AG-011 started
+  AG-011 finished
+  AG-011 finished
+  AG-011 finished
+  AG-008 started
+  AG-008 started
+  AG-008 finished
+  AG-008 finished
+  AG-009 started
+  AG-009 started
+  Opportunity saved with score 67.8
+  AG-009 finished
+  Opportunity saved with score 80.3
+  AG-009 finished
+  AG-009 started
+  Opportunity saved with score 67.8
+  AG-009 finished
+  AG-009 started
+  Opportunity saved with score 74.0
+  AG-009 finished
+  The run finished.
+
+4 opportunities (fictional companies)
+   80.3 HOT    Placeholder Bank: Application modernisation services for Placeholder Bank
+               fits Fictional application modernisation
+   74.0 WARM   Example Retail Technologies: Example Retail expands its digital commerce platform
+               fits Fictional cloud engineering
+   67.8 WARM   Example Retail Technologies: Hiring: Senior Cloud Engineer
+               fits Fictional cloud engineering
+   67.8 WARM   Example Retail Technologies: Hiring: Data Engineer
+               fits Fictional data engineering

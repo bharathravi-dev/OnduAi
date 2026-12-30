@@ -1,0 +1,1 @@
+Check the approved watch targets and lookback window for genuinely new public events. Compare with existing event fingerprints and distinguish update from duplicate. Produce candidate signal references and explain materiality; route changed claims through evidence verification and scoring. Never notify directly or broaden the watchlist.

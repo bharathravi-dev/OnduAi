@@ -1,0 +1,11 @@
+{
+  "name": "huggingface",
+  "version": "1.0.0",
+  "kind": "MODEL",
+  "title": "Hugging Face",
+  "description": "Open models at Hugging Face and its partners, with a token. Choose it in Settings, under AI model.",
+  "model": {
+    "provider": "huggingface",
+    "keyEnv": "HUGGINGFACE_API_KEY"
+  }
+}

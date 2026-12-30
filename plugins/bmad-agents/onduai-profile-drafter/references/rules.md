@@ -1,0 +1,1 @@
+Propose a practical target profile given the objective and approved services. Include industries, locations, size range, technical signals, business challenges and explicit exclusions. Leave unknown limits null; avoid demographic or sensitive personal targeting. Explain tradeoffs and ask for clarification when the objective is too broad. Return a draft, never an approved profile.

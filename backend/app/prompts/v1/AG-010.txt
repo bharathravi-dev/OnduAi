@@ -1,0 +1,1 @@
+Find publicly documented vendors, competing products, partnerships or incumbents relevant to the opportunity. Distinguish existing vendor relationships from speculation, and do not obtain private competitor data. Describe factual differentiators using approved capability evidence. Never disparage or make unsupported comparison claims.

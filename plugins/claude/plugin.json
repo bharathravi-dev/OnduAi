@@ -1,0 +1,11 @@
+{
+  "name": "claude",
+  "version": "1.1.0",
+  "kind": "MODEL",
+  "title": "Anthropic Claude",
+  "description": "Claude models, with an API key. Choose it in Settings, under AI model.",
+  "model": {
+    "provider": "claude",
+    "keyEnv": "ANTHROPIC_API_KEY"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eno-ondu:agent:AG-014:v1",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "campaignId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feedbackIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "scoringConfigVersionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "minSampleSize": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "campaignId",
+        "feedbackIds",
+        "scoringConfigVersionId",
+        "minSampleSize"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "sampleSize": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "proposals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "enum": [
+                  "ICP",
+                  "QUERY",
+                  "SCORING",
+                  "PROMPT"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expectedBenefit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "risk": {
+                "type": "string",
+                "minLength": 1
+              },
+              "feedbackIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "validationPlan": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "target",
+              "description",
+              "expectedBenefit",
+              "risk",
+              "feedbackIds",
+              "validationPlan"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "insufficientData": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sampleSize",
+        "findings",
+        "proposals",
+        "insufficientData"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input",
+    "output"
+  ],
+  "additionalProperties": false
+}

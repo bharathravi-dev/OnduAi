@@ -1,0 +1,37 @@
+# Build order for Find, Reach and Win. Status lives in the story plans.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Sales finds companies by business domain"
+description = "Automatic searches, the live source, results by company and a run for the chosen ones."
+verify = "A business domain gives a list with sources, and only chosen companies are checked."
+covers = ["REQ-01", "REQ-02", "REQ-03"]
+invariants = ["INV-1", "INV-3"]
+after = []
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Sales follows a company to a meeting"
+description = "Conversation steps, message purposes and meetings."
+verify = "A company goes from a first message to won, and steps out of order are refused."
+covers = ["REQ-04", "REQ-05"]
+invariants = ["INV-2"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The screens show Find, Reach and Win"
+description = "Grouped menu, overview, search, conversation and meeting screens."
+verify = "A browser goes from a business domain to a booked meeting on desktop and phone."
+covers = ["REQ-06"]
+invariants = ["INV-2"]
+after = [1, 2]
+hitl = false
+risk = "low"

@@ -1,0 +1,20 @@
+{
+  "name": "sample-events",
+  "version": "1.0.0",
+  "kind": "TOOL",
+  "title": "Sample event news",
+  "description": "A fictional news source that runs in its own container. It shows how an outside source is added.",
+  "tools": [
+    "fetch_webpage",
+    "search_news"
+  ],
+  "server": {
+    "url": "http://sample-events:9000/mcp",
+    "domains": [
+      "events-example.invalid"
+    ],
+    "modes": [
+      "FIXTURE"
+    ]
+  }
+}

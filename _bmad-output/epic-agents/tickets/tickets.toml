@@ -1,0 +1,61 @@
+# Build order for the agents stage. Status lives in the story plans.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Agents run behind a swappable model"
+description = "A model proposes tool calls and answers; the runtime checks both."
+verify = "A bad answer is repaired twice at most and invented evidence is refused."
+covers = ["REQ-05", "REQ-06"]
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Runs survive crashes and respect limits"
+description = "A worker leases a run, saves each step and stops at its limits."
+verify = "A second worker continues a stopped run without repeating finished steps."
+covers = ["REQ-03", "REQ-04"]
+invariants = ["INV-2", "INV-3"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A campaign produces scored opportunities"
+description = "Eight agents find, research, verify, match and score companies."
+verify = "The sample run gives opportunities for the two valid companies only."
+covers = ["REQ-01", "REQ-02"]
+invariants = ["INV-1", "INV-2"]
+after = [2]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Sales can start and follow a campaign"
+description = "Routes for campaigns, runs, live progress and opportunities."
+verify = "A reconnecting client receives only the events it missed."
+covers = ["REQ-07"]
+invariants = []
+after = [3]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Company documents can be searched"
+description = "Upload, approve, chunk, embed, search and withdraw documents."
+verify = "Search finds text by meaning and by exact name, and never after withdrawal."
+covers = ["REQ-08", "REQ-09"]
+invariants = []
+after = []
+hitl = false
+risk = "medium"

@@ -1,0 +1,11 @@
+{
+  "name": "local-search",
+  "version": "1.0.0",
+  "kind": "EMBEDDING",
+  "title": "Local document search",
+  "description": "Turns document text into vectors on this server. No document text leaves it.",
+  "embedding": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimension": 384
+  }
+}

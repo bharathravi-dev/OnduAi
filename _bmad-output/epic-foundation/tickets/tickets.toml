@@ -1,0 +1,61 @@
+# Build order for the foundation. Status lives in the story plans.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Agent contracts match the specification"
+description = "All 15 agents have strict input and output models, prompts and a registry taken from the specification."
+verify = "The specification's schemas accept valid data and reject unknown fields."
+covers = ["REQ-04"]
+invariants = []
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The stack starts and users sign in"
+description = "PostgreSQL, Qdrant, Redis and the Flask API start together, and a demo user can sign in and list the agents."
+verify = "From a clean checkout the API becomes healthy, a demo sign-in works, and one tenant cannot read another's rows."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-05"]
+invariants = ["INV-1"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Scores come from one fixed formula"
+description = "Six weighted factors and the evidence gate give the same score every time."
+verify = "The specification's sample gives 82.0 and HOT, and a failed gate gives NEEDS_RESEARCH."
+covers = ["REQ-06", "REQ-07"]
+invariants = ["INV-2"]
+after = [1]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Every tool call is checked and recorded"
+description = "The gateway checks permission, budget and address safety, then stores evidence and an audit record."
+verify = "A disallowed tool, an exhausted budget and a private address are each refused and audited."
+covers = ["REQ-08", "REQ-09"]
+invariants = ["INV-1", "INV-3", "INV-4"]
+after = [2]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Agents have safe sample sources to work with"
+description = "Fictional companies cover strong, stale, duplicate, contradictory and malicious cases."
+verify = "The same search returns the same labelled results twice with no network access."
+covers = ["REQ-10"]
+invariants = ["INV-3", "INV-4"]
+after = [4]
+hitl = false
+risk = "low"

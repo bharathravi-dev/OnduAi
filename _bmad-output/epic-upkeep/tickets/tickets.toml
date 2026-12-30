@@ -1,0 +1,61 @@
+# Build order for the upkeep features. Status lives in the story plans.
+
+[[entry]]
+id = 1
+type = "story"
+title = "An old opportunity is scored again"
+description = "Drafting and approving weights, the new score and the history."
+verify = "The new score equals the calculation by hand, and the old one is still there."
+covers = ["REQ-01", "REQ-02"]
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "People get notices inside the app"
+description = "Notices, the number of new ones, and marking them as read."
+verify = "A repeated check of a watched company gives no second notice."
+covers = ["REQ-03"]
+invariants = ["INV-4"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Documents are indexed again for a new search model"
+description = "The worker queues what is outdated when it starts."
+verify = "A document is found again under another model."
+covers = ["REQ-04"]
+invariants = ["INV-4"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Old data is deleted when an admin turned it on"
+description = "The database function, the daily job, the preview and the settings."
+verify = "Nothing goes while it is off, and another organisation keeps its data."
+covers = ["REQ-05", "REQ-06"]
+invariants = ["INV-1", "INV-2", "INV-4"]
+after = []
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 5
+type = "story"
+title = "A run can be followed as a trace"
+description = "Spans for requests, runs, agents, model calls and tools, and a viewer."
+verify = "No span holds a company name, an address or a prompt."
+covers = ["REQ-07"]
+invariants = ["INV-3"]
+after = []
+hitl = false
+risk = "medium"

@@ -1,0 +1,159 @@
+name: onduai
+
+x-backend: &backend
+  build: ./backend
+  image: onduai-backend
+  environment: &env
+    APP_ENV: ${APP_ENV:-local}
+    DATA_MODE: ${DATA_MODE:-fixture}
+    LIVE_DATA_ENABLED: ${LIVE_DATA_ENABLED:-false}
+    LOCAL_LIVE_SIGN_IN: ${LOCAL_LIVE_SIGN_IN:-false}
+    AUTH_MODE: ${AUTH_MODE:-fixture}
+    FIXTURE_AUTH_SECRET: ${FIXTURE_AUTH_SECRET:?Copy .env.example to .env first}
+    DATABASE_URL: postgresql+psycopg://onduai_app:${APP_DB_PASSWORD:?}@postgres:5432/onduai
+    REDIS_URL: redis://redis:6379/0
+    QDRANT_URL: http://qdrant:6333
+    MODEL_PROVIDER: ${MODEL_PROVIDER:-fixture}
+    MODEL_ID: ${MODEL_ID:-fixture}
+    MODEL_INPUT_USD_PER_MILLION: ${MODEL_INPUT_USD_PER_MILLION:-0}
+    MODEL_OUTPUT_USD_PER_MILLION: ${MODEL_OUTPUT_USD_PER_MILLION:-0}
+    MODEL_BASE_URL: ${MODEL_BASE_URL:-}
+    LOCAL_MODEL_URL: ${LOCAL_MODEL_URL:-http://host.docker.internal:11434}
+    LOCAL_MODEL_HOSTS: ${LOCAL_MODEL_HOSTS:-host.docker.internal,localhost,127.0.0.1,ollama}
+    KEY_ENCRYPTION_SECRET: ${KEY_ENCRYPTION_SECRET:-}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY:-}
+    MAX_RUN_COST_USD: ${MAX_RUN_COST_USD:-0}
+    MAX_RUN_TOKENS: ${MAX_RUN_TOKENS:-500000}
+    EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+    EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:-384}
+    TRACES_ENDPOINT: ${TRACES_ENDPOINT:-}
+    TRACES_HEADERS: ${TRACES_HEADERS:-}
+    MODEL_CACHE_DIR: /models
+    FILE_DIR: /files
+    PLUGIN_DIR: /plugins
+    HF_HUB_DISABLE_TELEMETRY: "1"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: onduai_owner
+      POSTGRES_PASSWORD: ${OWNER_DB_PASSWORD:?}
+      POSTGRES_DB: onduai
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init-app-role.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U onduai_owner -d onduai -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    volumes:
+      - qdrant:/qdrant/storage
+
+  migrate:
+    <<: *backend
+    environment:
+      <<: *env
+      MIGRATION_DATABASE_URL: postgresql+psycopg://onduai_owner:${OWNER_DB_PASSWORD:?}@postgres:5432/onduai
+    command: ["sh", "-c", "alembic upgrade head && python -m app.seed"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *backend
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - files:/files
+      - ./plugins:/plugins:ro
+
+  frontend:
+    build: ./frontend
+    image: onduai-frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      qdrant:
+        condition: service_started
+    restart: unless-stopped
+    stop_grace_period: 30s
+    volumes:
+      - files:/files # it deletes the files of withdrawn documents, if an admin turned that on
+      - models:/models
+      - ./plugins:/plugins:ro
+
+  # An example data source plugin. It runs apart from OnduAI: no keys, no database address, no files to write.
+  sample-events:
+    build: ./backend
+    image: onduai-backend
+    command: ["python", "/plugin/server.py"]
+    environment:
+      HOST: 0.0.0.0
+    volumes:
+      - ./plugins/sample-events:/plugin:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 9000), 2)"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # Shows the traces, only after `make traces`. They are kept in memory and gone when it stops.
+  jaeger:
+    image: jaegertracing/jaeger:2.20.0
+    profiles: [traces]
+    ports:
+      - "127.0.0.1:${TRACES_PORT:-16686}:16686"
+
+volumes:
+  files:
+  models:
+  postgres:
+  qdrant:

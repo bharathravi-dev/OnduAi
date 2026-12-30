@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eno-ondu:agent:AG-006:v1",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "companyId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signalTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "FUNDING",
+              "HIRING",
+              "TECHNOLOGY",
+              "EXPANSION",
+              "PROCUREMENT",
+              "TRANSFORMATION",
+              "LEADERSHIP",
+              "PUBLIC_RISK",
+              "OTHER"
+            ]
+          }
+        },
+        "lookbackDays": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "asOf": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "companyId",
+        "domain",
+        "signalTypes",
+        "lookbackDays",
+        "asOf",
+        "limit"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "companyId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "signalType": {
+                "type": "string",
+                "enum": [
+                  "FUNDING",
+                  "HIRING",
+                  "TECHNOLOGY",
+                  "EXPANSION",
+                  "PROCUREMENT",
+                  "TRANSFORMATION",
+                  "LEADERSHIP",
+                  "PUBLIC_RISK",
+                  "OTHER"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "eventDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "publishedAt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "strength": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "confidence": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "potentialBusinessNeed": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "companyId",
+              "signalType",
+              "title",
+              "description",
+              "eventDate",
+              "publishedAt",
+              "evidenceIds",
+              "strength",
+              "confidence",
+              "potentialBusinessNeed"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "signals",
+        "gaps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input",
+    "output"
+  ],
+  "additionalProperties": false
+}

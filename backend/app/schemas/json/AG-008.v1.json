@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eno-ondu:agent:AG-008:v1",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "companyId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "verifiedSignalIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "verifiedEvidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "capabilityVersionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "companyId",
+        "verifiedSignalIds",
+        "verifiedEvidenceIds",
+        "capabilityVersionId",
+        "objective"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "signalId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "serviceId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "matchScore": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "matchingReason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "proposedSolution": {
+                "type": "string",
+                "minLength": 1
+              },
+              "potentialBusinessValue": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "caseStudyReferences": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "unverifiedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "signalId",
+              "serviceId",
+              "matchScore",
+              "matchingReason",
+              "proposedSolution",
+              "potentialBusinessValue",
+              "evidenceIds",
+              "caseStudyReferences",
+              "unverifiedAssumptions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "noMatchReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "matches",
+        "noMatchReason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input",
+    "output"
+  ],
+  "additionalProperties": false
+}

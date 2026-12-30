@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eno-ondu:agent:AG-009:v1",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "companyId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "signalId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "serviceId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "scoringConfigVersionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "factors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "factor": {
+                "type": "string",
+                "enum": [
+                  "SERVICE_MATCH",
+                  "SIGNAL_STRENGTH",
+                  "ICP_MATCH",
+                  "URGENCY",
+                  "CONTACT_ACCESS",
+                  "EVIDENCE_QUALITY"
+                ]
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "factor",
+              "value",
+              "evidenceIds",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "companyId",
+        "signalId",
+        "serviceId",
+        "scoringConfigVersionId",
+        "evidenceIds",
+        "factors"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "factors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "factor": {
+                "type": "string",
+                "enum": [
+                  "SERVICE_MATCH",
+                  "SIGNAL_STRENGTH",
+                  "ICP_MATCH",
+                  "URGENCY",
+                  "CONTACT_ACCESS",
+                  "EVIDENCE_QUALITY"
+                ]
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "factor",
+              "value",
+              "evidenceIds",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "HOT",
+            "WARM",
+            "COLD",
+            "NOT_QUALIFIED",
+            "NEEDS_RESEARCH"
+          ]
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidenceGatePassed": {
+          "type": "boolean"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recommendedAction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "factors",
+        "score",
+        "classification",
+        "coverage",
+        "evidenceGatePassed",
+        "explanation",
+        "recommendedAction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input",
+    "output"
+  ],
+  "additionalProperties": false
+}

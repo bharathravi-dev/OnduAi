@@ -1,0 +1,49 @@
+# Build order for the test and demo stage. Status lives in the story plans.
+
+[[entry]]
+id = 1
+type = "story"
+title = "An agent drafts services and profiles for approval"
+description = "Runs with one agent, their screens and the feedback analysis."
+verify = "A service without a source is not saved, and too little feedback gives no suggestion."
+covers = ["REQ-01", "REQ-02", "REQ-06"]
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Sales drafts a message and an admin approves it"
+description = "Optional agents, revisions, approval, export and the rules."
+verify = "An edited, ended or used approval allows no export."
+covers = ["REQ-03", "REQ-04"]
+invariants = ["INV-1"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Sales watches a company"
+description = "One waiting check for each watch, and events that are new."
+verify = "The same event found again is shown once."
+covers = ["REQ-05"]
+invariants = ["INV-1"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The team tests, measures and rehearses"
+description = "Case list, labelled cases, speed and the demo script."
+verify = "Every case names a test that exists, and the rehearsal finishes."
+covers = ["REQ-07", "REQ-08", "REQ-09"]
+invariants = ["INV-2"]
+after = [1, 2, 3]
+hitl = false
+risk = "medium"

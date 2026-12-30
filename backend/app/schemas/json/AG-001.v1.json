@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eno-ondu:agent:AG-001:v1",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvedIcpId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "capabilityVersionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "maxCompanies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "enabledOptionalAgents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "remainingToolCalls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remainingSeconds": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "objective",
+        "approvedIcpId",
+        "capabilityVersionId",
+        "maxCompanies",
+        "enabledOptionalAgents",
+        "remainingToolCalls",
+        "remainingSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "agentId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dependsOn": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "agentId",
+              "dependsOn",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "maxCompanies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stopConditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "stages",
+        "maxCompanies",
+        "stopConditions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input",
+    "output"
+  ],
+  "additionalProperties": false
+}

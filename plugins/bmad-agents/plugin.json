@@ -1,0 +1,24 @@
+{
+  "name": "bmad-agents",
+  "version": "1.0.0",
+  "kind": "AGENT_PACK",
+  "title": "BMAD-format agents",
+  "description": "The 15 OnduAI agents written as skills, the format BMAD Method v7 uses. Needed for BMAD mode.",
+  "agents": {
+    "AG-001": "onduai-campaign-planner",
+    "AG-002": "onduai-service-librarian",
+    "AG-003": "onduai-profile-drafter",
+    "AG-004": "onduai-company-scout",
+    "AG-005": "onduai-company-researcher",
+    "AG-006": "onduai-signal-hunter",
+    "AG-007": "onduai-role-finder",
+    "AG-008": "onduai-service-matcher",
+    "AG-009": "onduai-opportunity-assessor",
+    "AG-010": "onduai-market-analyst",
+    "AG-011": "onduai-fact-checker",
+    "AG-012": "onduai-outreach-writer",
+    "AG-013": "onduai-watch-keeper",
+    "AG-014": "onduai-feedback-analyst",
+    "AG-015": "onduai-compliance-advisor"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "ollama",
+  "version": "1.0.0",
+  "kind": "MODEL",
+  "title": "Local model with Ollama",
+  "description": "A model on your own computer. No key. Choose it in Settings, under AI model.",
+  "model": {
+    "provider": "ollama"
+  }
+}

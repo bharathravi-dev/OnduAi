@@ -1,0 +1,11 @@
+{
+  "name": "openai",
+  "version": "1.0.0",
+  "kind": "MODEL",
+  "title": "OpenAI",
+  "description": "OpenAI models, with an API key. Choose it in Settings, under AI model.",
+  "model": {
+    "provider": "openai",
+    "keyEnv": "OPENAI_API_KEY"
+  }
+}

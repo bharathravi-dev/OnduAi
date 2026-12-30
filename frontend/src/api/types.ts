@@ -1,0 +1,72 @@
+import type { components } from "./schema";
+
+type Schemas = components["schemas"];
+export type Agents = Schemas["AgentPage"];
+export type Analytics = Schemas["Analytics"];
+export type Campaign = Schemas["CampaignOut"];
+export type Company = Schemas["CompanyDetail"];
+export type Claim = Schemas["ClaimOut"];
+export type AgentMode = Schemas["AgentMode"];
+export type CheckResult = Schemas["CheckResult"];
+export type Comparison = Schemas["Comparison"];
+export type CompareAccepted = Schemas["CompareAccepted"];
+export type CompareRequest = Schemas["CompareRequest"];
+export type ModeResult = Schemas["ModeResult"];
+export type ModeScore = Schemas["ModeScore"];
+export type ModelSettings = Schemas["ModelSettingsOut"];
+export type ModelChoice = Schemas["ModelChoice"];
+export type ModelChosen = Schemas["ModelChosen"];
+export type ModelTest = Schemas["ModelTest"];
+export type Provider = Schemas["ProviderOut"];
+export type Plugin = Schemas["PluginOut"];
+export type DocumentRow = Schemas["DocumentOut"];
+export type DocumentDetail = Schemas["DocumentDetail"];
+export type Lead = Schemas["LeadOut"];
+export type Me = Schemas["Me"];
+export type NewCampaign = Schemas["NewCampaign"];
+export type NewFeedback = Schemas["NewFeedback"];
+export type NewProfile = Schemas["NewProfile"];
+export type Opportunity = Schemas["OpportunityOut"];
+export type OpportunityDetail = Schemas["OpportunityDetail"];
+export type Profile = Schemas["Profile"];
+export type ProfileRow = Schemas["ProfileOut"];
+export type Review = Schemas["Review"];
+export type Role = Schemas["Role"];
+export type Run = Schemas["RunOut"];
+export type RunAccepted = Schemas["RunAccepted"];
+export type RunRow = Schemas["RunItem"];
+export type RunRequest = Schemas["RunRequest"];
+export type Task = Schemas["TaskOut"];
+export type Retention = Schemas["RetentionOut"];
+export type Deleted = Schemas["Deleted"];
+export type Notice = Schemas["NoticeOut"];
+export type Unread = Schemas["Unread"];
+export type NewScoring = Schemas["NewScoring"];
+export type Scoring = Schemas["ScoringOut"];
+export type ScoringVersions = Schemas["ScoringVersions"];
+export type ServiceVersion = Schemas["ServiceVersion"];
+export type ServiceVersions = Schemas["ServiceVersions"];
+export type Settings = Schemas["SettingsOut"];
+
+export type NewSearch = Schemas["NewSearch"];
+export type LeadSearch = Schemas["SearchOut"];
+export type LeadSearches = Schemas["SearchList"];
+export type FoundCompany = Schemas["FoundCompany"];
+export type Conversation = Schemas["ConversationOut"];
+export type ConversationRow = Schemas["ConversationItem"];
+export type NewStep = Schemas["NewStep"];
+
+export type Approval = Schemas["ApprovalOut"];
+export type Draft = Schemas["DraftOut"];
+export type DraftList = Schemas["DraftList"];
+export type Exported = Schemas["Exported"];
+export type Service = Schemas["ServiceOut"];
+export type WaitingList = Schemas["WaitingList"];
+export type Watch = Schemas["WatchOut"];
+export type WatchList = Schemas["WatchList"];
+
+export interface Page<T> {
+  items: T[];
+  nextCursor: string | null;
+  total: number;
+}

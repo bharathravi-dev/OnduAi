@@ -1,0 +1,37 @@
+# Build order for the dashboard stage. Status lives in the story plans.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Sales runs a campaign in the browser"
+description = "Sign-in, overview, campaign form, campaign page and live run."
+verify = "A run continues on screen after its connection is cut."
+covers = ["REQ-01", "REQ-02"]
+invariants = ["INV-1", "INV-2"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Sales sees the reasons behind each opportunity"
+description = "Leads, companies, opportunities, review and feedback."
+verify = "A lead without an opportunity shows its reason, and a late review is refused."
+covers = ["REQ-03", "REQ-04", "REQ-06"]
+invariants = ["INV-1", "INV-2"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Admins manage documents and profiles"
+description = "Documents, customer profiles, services, agents and settings."
+verify = "A document is searchable only between approval and withdrawal."
+covers = ["REQ-05"]
+invariants = ["INV-2"]
+after = [1]
+hitl = false
+risk = "low"

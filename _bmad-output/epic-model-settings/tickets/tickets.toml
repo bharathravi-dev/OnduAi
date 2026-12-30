@@ -1,0 +1,37 @@
+# Build order for the model settings. Status lives in the story plans.
+
+[[entry]]
+id = 1
+type = "story"
+title = "An admin chooses and tests a model"
+description = "Providers, locked keys, the connection test, saved choices and the settings screen."
+verify = "A model that fails the test is not used, and no reply holds a key."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-05"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+after = []
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The agents run on a local model"
+description = "Adapters for Ollama and for the common chat format, with longer limits."
+verify = "A whole campaign ends on a real model in Ollama."
+covers = ["REQ-04"]
+invariants = ["INV-3"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The agents page says what each agent does"
+description = "What it does, when it works, its BMAD skill, and BMAD's own agents."
+verify = "Every agent has a description on desktop and phone."
+covers = ["REQ-06"]
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "low"

@@ -1,0 +1,146 @@
+[
+  {
+    "code": "AG-001",
+    "name": "Master Orchestrator Agent",
+    "priority": "P0",
+    "maxTools": []
+  },
+  {
+    "code": "AG-002",
+    "name": "Company Knowledge Agent",
+    "priority": "P0",
+    "maxTools": [
+      "search_knowledge_base",
+      "get_capability_profile"
+    ]
+  },
+  {
+    "code": "AG-003",
+    "name": "Ideal Customer Profile Agent",
+    "priority": "P1",
+    "maxTools": [
+      "get_capability_profile"
+    ]
+  },
+  {
+    "code": "AG-004",
+    "name": "Lead Discovery Agent",
+    "priority": "P0",
+    "maxTools": [
+      "web_search",
+      "search_companies",
+      "fetch_webpage",
+      "search_crm"
+    ]
+  },
+  {
+    "code": "AG-005",
+    "name": "Company Research Agent",
+    "priority": "P0",
+    "maxTools": [
+      "get_company_profile",
+      "web_search",
+      "fetch_webpage",
+      "search_news",
+      "search_job_postings"
+    ]
+  },
+  {
+    "code": "AG-006",
+    "name": "Buying Signal Agent",
+    "priority": "P0",
+    "maxTools": [
+      "search_news",
+      "search_job_postings",
+      "search_tenders",
+      "web_search",
+      "fetch_webpage"
+    ]
+  },
+  {
+    "code": "AG-007",
+    "name": "Decision-Maker Agent",
+    "priority": "P1",
+    "maxTools": [
+      "find_decision_makers",
+      "fetch_webpage",
+      "web_search"
+    ]
+  },
+  {
+    "code": "AG-008",
+    "name": "Service Matching Agent",
+    "priority": "P0",
+    "maxTools": [
+      "search_knowledge_base",
+      "get_capability_profile"
+    ]
+  },
+  {
+    "code": "AG-009",
+    "name": "Opportunity Scoring Agent",
+    "priority": "P0",
+    "maxTools": [
+      "calculate_opportunity_score"
+    ]
+  },
+  {
+    "code": "AG-010",
+    "name": "Competitor Intelligence Agent",
+    "priority": "P2",
+    "maxTools": [
+      "web_search",
+      "search_news",
+      "fetch_webpage"
+    ]
+  },
+  {
+    "code": "AG-011",
+    "name": "Evidence Verification Agent",
+    "priority": "P0",
+    "maxTools": [
+      "verify_source",
+      "fetch_webpage"
+    ]
+  },
+  {
+    "code": "AG-012",
+    "name": "Outreach Strategy Agent",
+    "priority": "P1",
+    "maxTools": [
+      "get_capability_profile",
+      "read_opportunity",
+      "generate_outreach"
+    ]
+  },
+  {
+    "code": "AG-013",
+    "name": "Monitoring Agent",
+    "priority": "P1",
+    "maxTools": [
+      "search_news",
+      "search_job_postings",
+      "search_tenders",
+      "fetch_webpage",
+      "read_watchlist"
+    ]
+  },
+  {
+    "code": "AG-014",
+    "name": "Feedback Learning Agent",
+    "priority": "P2",
+    "maxTools": [
+      "read_feedback",
+      "read_scoring_config"
+    ]
+  },
+  {
+    "code": "AG-015",
+    "name": "Compliance Agent",
+    "priority": "P1",
+    "maxTools": [
+      "read_policy",
+      "read_approval_status"
+    ]
+  }
+]
